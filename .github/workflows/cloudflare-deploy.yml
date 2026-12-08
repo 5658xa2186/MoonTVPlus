@@ -32,6 +32,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # config.ts 的 getConfig() 把設定永久快取在記憶體（無 TTL）；Workers 多 isolate 下
+      # clearConfigCache 清不到其他 isolate，匯入備份後後台讀到舊設定、片源不更新。
+      # 建置期拿掉永久快取捷徑，改為每次直接讀 D1。
+      - name: Apply config cache patch (build-time only)
+      run: node scripts/cloudflare/apply-config-cache-patch.mjs
+
       - name: Set environment variables
         run: |
           echo "BUILD_TARGET=cloudflare" >> $GITHUB_ENV
