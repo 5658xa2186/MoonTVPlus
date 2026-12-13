@@ -43,4 +43,5 @@ jobs:
         if: steps.sync.outputs.merged_new == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run cloudflare-deploy.yml --ref main
+        run: gh workflow run cloudflare-deploy.yml --ref main --repo ${{ github.repository }}
+        
